@@ -1,0 +1,58 @@
+import { ChevronDown } from 'lucide-react';
+import { useState } from 'react';
+import { faqs } from '../../data/workshop';
+import { Reveal } from '../common/Reveal';
+import { SectionHeading } from '../common/SectionHeading';
+
+export function FaqSection() {
+  const [openIndex, setOpenIndex] = useState(0);
+
+  return (
+    <section id="faq" className="bg-[#f7fbff] py-20 sm:py-24">
+      <div className="container-page">
+        <Reveal>
+          <SectionHeading
+            eyebrow="FAQ"
+            title="Clear answers before you enroll"
+            description="A few practical details parents usually want to confirm before joining the cohort."
+          />
+        </Reveal>
+
+        <Reveal className="mx-auto mt-12 max-w-3xl rounded-3xl border border-white bg-white p-3 shadow-soft">
+          {faqs.map((faq, index) => {
+            const isOpen = openIndex === index;
+            const contentId = `faq-answer-${index}`;
+
+            return (
+              <div key={faq.question} className="border-b border-ink/10 last:border-b-0">
+                <button
+                  type="button"
+                  aria-expanded={isOpen}
+                  aria-controls={contentId}
+                  onClick={() => setOpenIndex(isOpen ? -1 : index)}
+                  className="focus-ring flex w-full items-center justify-between gap-4 rounded-2xl px-4 py-5 text-left"
+                >
+                  <span className="text-base font-black text-ink sm:text-lg">{faq.question}</span>
+                  <ChevronDown
+                    className={`h-5 w-5 flex-none text-muted transition duration-300 ${isOpen ? 'rotate-180 text-aqua' : ''}`}
+                    aria-hidden="true"
+                  />
+                </button>
+                <div
+                  id={contentId}
+                  className={`grid transition-all duration-300 ease-out ${
+                    isOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
+                  }`}
+                >
+                  <div className="overflow-hidden">
+                    <p className="px-4 pb-5 text-sm leading-7 text-muted sm:text-base">{faq.answer}</p>
+                  </div>
+                </div>
+              </div>
+            );
+          })}
+        </Reveal>
+      </div>
+    </section>
+  );
+}
