@@ -1,4 +1,4 @@
-import { Loader2, Mail, Phone, UserRound } from 'lucide-react';
+import { Loader2, Mail, Phone, UserRound, Sparkles } from 'lucide-react';
 import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { submitEnquiry } from '../../services/enquiryApi';
@@ -8,7 +8,7 @@ import { SectionHeading } from '../common/SectionHeading';
 import { Toast } from '../common/Toast';
 
 const inputBase =
-  'focus-ring w-full rounded-2xl border border-ink/10 bg-white px-4 py-3.5 pl-11 text-ink shadow-sm transition placeholder:text-muted/60 hover:border-aqua/50';
+  'focus-ring w-full rounded-2xl border border-white/10 bg-white/5 px-4 py-3.5 pl-11 text-white shadow-sm transition placeholder:text-white/30 hover:border-aqua/50 focus:border-aqua focus:bg-white/10';
 
 export function RegistrationSection() {
   const [toastMessage, setToastMessage] = useState('');
@@ -39,8 +39,10 @@ export function RegistrationSection() {
   };
 
   return (
-    <section id="register" className="relative bg-ink py-20 text-white sm:py-24">
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_20%,rgba(32,198,183,0.25),transparent_30%),radial-gradient(circle_at_80%_0%,rgba(255,180,59,0.22),transparent_32%)]" />
+    <section id="register" className="relative bg-[#0b101c] py-20 text-white sm:py-24 overflow-hidden border-t border-white/5">
+      {/* Background glowing orbs */}
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_20%,rgba(32,198,183,0.18),transparent_35%),radial-gradient(circle_at_80%_0%,rgba(255,180,59,0.15),transparent_35%)] pointer-events-none" />
+      
       <div className="container-page relative grid items-center gap-12 lg:grid-cols-[0.95fr_1.05fr]">
         <Reveal>
           <SectionHeading
@@ -49,15 +51,15 @@ export function RegistrationSection() {
             title="Reserve a seat for the summer cohort"
             description="Share your details and our admissions team will help you complete enrollment for the AI & Robotics Summer Workshop."
           />
-          <div className="mt-8 grid gap-4 sm:grid-cols-3 lg:max-w-xl">
+          <div className="mt-8 grid gap-4 grid-cols-3 lg:max-w-xl">
             {[
               ['Mode', 'Online'],
               ['Fee', '₹2,999'],
               ['Starts', '15 July']
             ].map(([label, value]) => (
-              <div key={label} className="rounded-2xl border border-white/10 bg-white/10 p-4">
-                <p className="text-xs font-black uppercase tracking-[0.14em] text-white/55">{label}</p>
-                <p className="mt-1 text-lg font-black">{value}</p>
+              <div key={label} className="rounded-2xl border border-white/10 bg-white/5 p-4 transition hover:bg-white/10">
+                <p className="text-[10px] font-black uppercase tracking-[0.14em] text-white/50">{label}</p>
+                <p className="mt-1.5 text-base sm:text-lg font-black text-white">{value}</p>
               </div>
             ))}
           </div>
@@ -66,26 +68,29 @@ export function RegistrationSection() {
         <Reveal delay="md">
           <form
             onSubmit={handleSubmit(onSubmit, () => setServerError('Please fix the highlighted fields.'))}
-            className="rounded-[2rem] border border-white/15 bg-white p-5 text-ink shadow-soft sm:p-8"
+            className="rounded-[2.5rem] border border-white/10 bg-white/5 p-6 text-white shadow-soft sm:p-8 backdrop-blur"
             noValidate
           >
             <div className="mb-7">
-              <p className="text-sm font-black uppercase tracking-[0.16em] text-aqua">Enroll now</p>
-              <h2 className="mt-2 text-3xl font-black">Parent enquiry form</h2>
-              <p className="mt-2 text-sm leading-6 text-muted">Only three details. No long forms, promise.</p>
+              <span className="inline-flex items-center gap-1 text-[10px] font-black uppercase tracking-[0.16em] text-aqua">
+                <Sparkles className="h-3 w-3" />
+                Enroll now
+              </span>
+              <h2 className="mt-2 text-2xl sm:text-3xl font-black text-white">Parent enquiry form</h2>
+              <p className="mt-2 text-sm leading-6 text-white/60">Only three details. No long forms, promise.</p>
             </div>
 
             <div className="space-y-5">
               <div>
-                <label htmlFor="name" className="mb-2 block text-sm font-bold">
-                  Name
+                <label htmlFor="name" className="mb-2 block text-xs font-bold uppercase tracking-wider text-white/80">
+                  Parent or Learner Name
                 </label>
                 <div className="relative">
-                  <UserRound className="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-muted" />
+                  <UserRound className="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-white/40" />
                   <input
                     id="name"
                     type="text"
-                    placeholder="Parent or learner name"
+                    placeholder="Enter full name"
                     aria-invalid={Boolean(errors.name)}
                     className={inputBase}
                     {...register('name', {
@@ -98,15 +103,15 @@ export function RegistrationSection() {
                     })}
                   />
                 </div>
-                {errors.name && <p className="mt-2 text-sm font-semibold text-coral">{errors.name.message}</p>}
+                {errors.name && <p className="mt-2 text-xs font-semibold text-coral">{errors.name.message}</p>}
               </div>
 
               <div>
-                <label htmlFor="email" className="mb-2 block text-sm font-bold">
-                  Email
+                <label htmlFor="email" className="mb-2 block text-xs font-bold uppercase tracking-wider text-white/80">
+                  Email Address
                 </label>
                 <div className="relative">
-                  <Mail className="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-muted" />
+                  <Mail className="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-white/40" />
                   <input
                     id="email"
                     type="email"
@@ -122,15 +127,15 @@ export function RegistrationSection() {
                     })}
                   />
                 </div>
-                {errors.email && <p className="mt-2 text-sm font-semibold text-coral">{errors.email.message}</p>}
+                {errors.email && <p className="mt-2 text-xs font-semibold text-coral">{errors.email.message}</p>}
               </div>
 
               <div>
-                <label htmlFor="phone" className="mb-2 block text-sm font-bold">
+                <label htmlFor="phone" className="mb-2 block text-xs font-bold uppercase tracking-wider text-white/80">
                   Phone Number
                 </label>
                 <div className="relative">
-                  <Phone className="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-muted" />
+                  <Phone className="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-white/40" />
                   <input
                     id="phone"
                     type="tel"
@@ -146,13 +151,13 @@ export function RegistrationSection() {
                     })}
                   />
                 </div>
-                {errors.phone && <p className="mt-2 text-sm font-semibold text-coral">{errors.phone.message}</p>}
+                {errors.phone && <p className="mt-2 text-xs font-semibold text-coral">{errors.phone.message}</p>}
               </div>
             </div>
 
-            {serverError && <p className="mt-5 rounded-2xl bg-coral/10 px-4 py-3 text-sm font-bold text-coral">{serverError}</p>}
+            {serverError && <p className="mt-5 rounded-2xl bg-coral/10 px-4 py-3 text-xs font-bold text-coral border border-coral/20">{serverError}</p>}
             {isSubmitSuccessful && !serverError && (
-              <p className="mt-5 rounded-2xl bg-aqua/10 px-4 py-3 text-sm font-bold text-ink">
+              <p className="mt-5 rounded-2xl bg-aqua/10 px-4 py-3 text-xs font-bold text-aqua border border-aqua/20">
                 Enquiry sent. We will contact you shortly.
               </p>
             )}
@@ -160,7 +165,7 @@ export function RegistrationSection() {
             <button
               type="submit"
               disabled={isSubmitting}
-              className="focus-ring mt-7 inline-flex min-h-12 w-full items-center justify-center rounded-full bg-ink px-6 text-sm font-black text-white shadow-card transition hover:-translate-y-1 hover:bg-[#182d45] disabled:cursor-not-allowed disabled:opacity-70 disabled:hover:translate-y-0"
+              className="focus-ring mt-7 inline-flex min-h-12 w-full items-center justify-center rounded-full bg-aqua text-ink font-black shadow-card transition-all hover:-translate-y-0.5 hover:bg-saffron disabled:cursor-not-allowed disabled:opacity-70"
             >
               {isSubmitting ? (
                 <>

@@ -2,18 +2,118 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
+:root,
+html[data-theme='light'] {
+  /* RGB components for Tailwind (space-separated) */
+  --color-ink-rgb: 16 32 51;
+  --color-muted-rgb: 96 112 134;
+  --color-cream-rgb: 255 248 238;
+  --color-saffron-rgb: 255 180 59;
+  --color-coral-rgb: 255 111 97;
+  --color-aqua-rgb: 32 198 183;
+  --color-violet-rgb: 115 103 240;
+  --color-sky-rgb: 234 248 255;
+
+  /* Fallback CSS variables */
+  --color-ink: rgb(var(--color-ink-rgb));
+  --color-muted: rgb(var(--color-muted-rgb));
+  --color-cream: rgb(var(--color-cream-rgb));
+  --color-saffron: rgb(var(--color-saffron-rgb));
+  --color-coral: rgb(var(--color-coral-rgb));
+  --color-aqua: rgb(var(--color-aqua-rgb));
+  --color-violet: rgb(var(--color-violet-rgb));
+  --color-sky: rgb(var(--color-sky-rgb));
+
+  --color-bg-page: #f7fbff;
+  --color-border-card: rgba(16, 32, 51, 0.08);
+  --color-border-glass: rgba(255, 255, 255, 0.7);
+  --color-bg-glass: rgba(255, 255, 255, 0.85);
+  --color-bg-card: #ffffff;
+  --color-glow: rgba(32, 198, 183, 0.1);
+  --shadow-soft: 0 18px 60px rgba(16, 32, 51, 0.12);
+  --shadow-card: 0 16px 40px rgba(16, 32, 51, 0.09);
+  --color-grid-lines: rgba(16, 32, 51, 0.04);
   color-scheme: light;
   font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
 
+html[data-theme='dark'] {
+  /* RGB components for Tailwind (space-separated) */
+  --color-ink-rgb: 248 250 252;
+  --color-muted-rgb: 148 163 184;
+  --color-cream-rgb: 30 41 59;
+  --color-saffron-rgb: 251 191 36;
+  --color-coral-rgb: 248 113 113;
+  --color-aqua-rgb: 6 182 212;
+  --color-violet-rgb: 139 92 246;
+  --color-sky-rgb: 15 23 42;
+
+  /* Fallback CSS variables */
+  --color-ink: rgb(var(--color-ink-rgb));
+  --color-muted: rgb(var(--color-muted-rgb));
+  --color-cream: rgb(var(--color-cream-rgb));
+  --color-saffron: rgb(var(--color-saffron-rgb));
+  --color-coral: rgb(var(--color-coral-rgb));
+  --color-aqua: rgb(var(--color-aqua-rgb));
+  --color-violet: rgb(var(--color-violet-rgb));
+  --color-sky: rgb(var(--color-sky-rgb));
+
+  --color-bg-page: #0b0f19;
+  --color-border-card: rgba(255, 255, 255, 0.08);
+  --color-border-glass: rgba(255, 255, 255, 0.05);
+  --color-bg-glass: rgba(15, 23, 42, 0.7);
+  --color-bg-card: #151d30;
+  --color-glow: rgba(6, 182, 212, 0.2);
+  --shadow-soft: 0 18px 60px rgba(0, 0, 0, 0.5);
+  --shadow-card: 0 16px 40px rgba(0, 0, 0, 0.4);
+  --color-grid-lines: rgba(255, 255, 255, 0.03);
+  color-scheme: dark;
+}
+
+html[data-theme='cyberpunk'] {
+  /* RGB components for Tailwind (space-separated) */
+  --color-ink-rgb: 0 255 102;
+  --color-muted-rgb: 166 178 200;
+  --color-cream-rgb: 18 14 46;
+  --color-saffron-rgb: 255 0 127;
+  --color-coral-rgb: 255 85 0;
+  --color-aqua-rgb: 0 255 255;
+  --color-violet-rgb: 189 0 255;
+  --color-sky-rgb: 26 26 46;
+
+  /* Fallback CSS variables */
+  --color-ink: rgb(var(--color-ink-rgb));
+  --color-muted: rgb(var(--color-muted-rgb));
+  --color-cream: rgb(var(--color-cream-rgb));
+  --color-saffron: rgb(var(--color-saffron-rgb));
+  --color-coral: rgb(var(--color-coral-rgb));
+  --color-aqua: rgb(var(--color-aqua-rgb));
+  --color-violet: rgb(var(--color-violet-rgb));
+  --color-sky: rgb(var(--color-sky-rgb));
+
+  --color-bg-page: #05050a;
+  --color-border-card: rgba(0, 255, 102, 0.2);
+  --color-border-glass: rgba(0, 255, 255, 0.2);
+  --color-bg-glass: rgba(10, 10, 20, 0.85);
+  --color-bg-card: #0c0c16;
+  --color-glow: rgba(0, 255, 102, 0.25);
+  --shadow-soft: 0 0 25px rgba(0, 255, 102, 0.15);
+  --shadow-card: 0 0 15px rgba(0, 255, 255, 0.1);
+  --color-grid-lines: rgba(0, 255, 102, 0.08);
+  color-scheme: dark;
+}
+
 html {
   scroll-behavior: smooth;
+  transition: background-color 0.4s ease;
 }
 
 body {
   margin: 0;
   min-width: 320px;
+  background-color: var(--color-bg-page);
+  color: var(--color-ink);
+  transition: background-color 0.4s ease, color 0.3s ease;
 }
 
 button,
@@ -22,8 +122,23 @@ input {
 }
 
 ::selection {
-  background: #ffdc90;
+  background: var(--color-saffron);
   color: #102033;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-bg-page);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-border-card);
+  border-radius: 5px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-aqua);
 }
 
 @layer components {
@@ -36,6 +151,43 @@ input {
   }
 
   .glass-card {
-    @apply border border-white/70 bg-white/80 shadow-card backdrop-blur-xl;
+    border: 1px solid var(--color-border-glass);
+    background-color: var(--color-bg-glass);
+    backdrop-filter: blur(16px);
+    box-shadow: var(--shadow-card);
+    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease, box-shadow 0.3s ease;
   }
+
+  .tech-card {
+    border: 1px solid var(--color-border-card);
+    background-color: var(--color-bg-card);
+    box-shadow: var(--shadow-card);
+    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease, box-shadow 0.3s ease;
+  }
+}
+
+/* Theme transition helpers */
+.theme-transition {
+  transition: background-color 0.4s ease, border-color 0.4s ease, color 0.3s ease, box-shadow 0.4s ease;
+}
+
+/* Neon glow helper classes */
+.neon-glow-aqua {
+  box-shadow: 0 0 15px rgba(32, 198, 183, 0.3);
+}
+.neon-glow-ink {
+  box-shadow: 0 0 15px rgba(0, 255, 102, 0.4);
+}
+.neon-text-glow {
+  text-shadow: 0 0 8px var(--color-glow);
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-4px); }
+  75% { transform: translateX(4px); }
+}
+
+.animate-shake {
+  animation: shake 0.2s ease-in-out 2;
 }

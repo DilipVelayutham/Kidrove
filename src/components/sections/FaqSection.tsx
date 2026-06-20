@@ -8,7 +8,7 @@ export function FaqSection() {
   const [openIndex, setOpenIndex] = useState(0);
 
   return (
-    <section id="faq" className="bg-[#f7fbff] py-20 sm:py-24">
+    <section id="faq" className="bg-cream/10 py-20 sm:py-24 transition-colors duration-300">
       <div className="container-page">
         <Reveal>
           <SectionHeading
@@ -18,7 +18,7 @@ export function FaqSection() {
           />
         </Reveal>
 
-        <Reveal className="mx-auto mt-12 max-w-3xl rounded-3xl border border-white bg-white p-3 shadow-soft">
+        <Reveal className="mx-auto mt-12 max-w-3xl rounded-[2.5rem] tech-card p-3 shadow-soft">
           {faqs.map((faq, index) => {
             const isOpen = openIndex === index;
             const contentId = `faq-answer-${index}`;
@@ -30,7 +30,7 @@ export function FaqSection() {
                   aria-expanded={isOpen}
                   aria-controls={contentId}
                   onClick={() => setOpenIndex(isOpen ? -1 : index)}
-                  className="focus-ring flex w-full items-center justify-between gap-4 rounded-2xl px-4 py-5 text-left"
+                  className="focus-ring flex w-full items-center justify-between gap-4 rounded-2xl px-4 py-5 text-left transition hover:bg-ink/5"
                 >
                   <span className="text-base font-black text-ink sm:text-lg">{faq.question}</span>
                   <ChevronDown
@@ -45,7 +45,7 @@ export function FaqSection() {
                   }`}
                 >
                   <div className="overflow-hidden">
-                    <p className="px-4 pb-5 text-sm leading-7 text-muted sm:text-base">{faq.answer}</p>
+                    <p className="px-4 pb-5 text-sm leading-relaxed text-muted sm:text-base">{faq.answer}</p>
                   </div>
                 </div>
               </div>
